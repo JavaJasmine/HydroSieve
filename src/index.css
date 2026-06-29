@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --color-bg-base: #060b18;
+  --color-bg-card: #0d1526;
+  --color-bg-card-hover: #111e38;
+  --color-border: #1e3058;
+  --color-accent-cyan: #00d4ff;
+  --color-accent-teal: #00b8a0;
+  --color-accent-emerald: #10b981;
+  --color-accent-indigo: #6366f1;
+  --color-accent-violet: #8b5cf6;
+  --color-text-primary: #e8f4fd;
+  --color-text-secondary: #7ba3c8;
+  --color-text-muted: #3d5a80;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* ─── Custom Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ─── Glassmorphism card ───────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(13, 21, 38, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+/* ─── Glow utilities ───────────────────────────────────────────────────── */
+.glow-cyan  { box-shadow: 0 0 20px rgba(0, 212, 255, 0.18); }
+.glow-teal  { box-shadow: 0 0 20px rgba(0, 184, 160, 0.18); }
+.glow-emerald { box-shadow: 0 0 20px rgba(16, 185, 129, 0.18); }
+.glow-indigo  { box-shadow: 0 0 20px rgba(99, 102, 241, 0.18); }
+
+/* ─── Animated gradient border on focus ───────────────────────────────── */
+.input-gradient-border {
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(var(--color-bg-card), var(--color-bg-card)) padding-box,
+              linear-gradient(135deg, #00d4ff 0%, #6366f1 50%, #00b8a0 100%) border-box;
+  border: 1px solid transparent;
+  transition: box-shadow 0.3s ease;
+}
+.input-gradient-border:focus-within {
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+}
+
+/* ─── Range Slider ─────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(to right, #00d4ff 0%, #00d4ff var(--slider-pct, 50%), #1e3058 var(--slider-pct, 50%), #1e3058 100%);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.7);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.9);
+}
+
+/* ─── Gradient text ────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff 0%, #6366f1 55%, #00b8a0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Button ───────────────────────────────────────────────────────────── */
+.btn-generate {
+  background: linear-gradient(135deg, #00d4ff 0%, #6366f1 60%, #00b8a0 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 24px rgba(0, 212, 255, 0.25);
+}
+.btn-generate:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.4);
+}
+.btn-generate:active:not(:disabled) { transform: translateY(0); }
+.btn-generate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── React-Flow overrides ─────────────────────────────────────────────── */
+.react-flow__background { background-color: #060b18 !important; }
+.react-flow__edge-path { stroke: #1e3058; stroke-width: 2; }
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: #00d4ff;
+  stroke-dasharray: 6;
+  animation: dash 1.2s linear infinite;
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+.react-flow__controls {
+  background: rgba(13, 21, 38, 0.85) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(8px);
+}
+.react-flow__controls button {
+  background: transparent !important;
+  color: var(--color-text-secondary) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+.react-flow__controls button:hover { color: #00d4ff !important; }
+.react-flow__minimap {
+  background: rgba(13, 21, 38, 0.85) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 10px !important;
+}
+
+/* ─── Pulsing empty state ──────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.6; }
+  50%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+.pulse-ring { animation: pulse-ring 3s ease-in-out infinite; }
+
+/* ─── Slide-in animation for nodes ────────────────────────────────────── */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.node-enter { animation: slideInUp 0.4s ease-out forwards; }
+
+/* ─── Alert badge ──────────────────────────────────────────────────────── */
+.alert-amber { color: #fbbf24; background: rgba(251, 191, 36, 0.1); }
+.alert-red   { color: #f87171; background: rgba(248, 113, 113, 0.1); }
+.alert-green { color: #34d399; background: rgba(52, 211, 153, 0.1); }
+
+/* ─── Recharts overrides ───────────────────────────────────────────────── */
+.recharts-cartesian-axis-tick-value { fill: #7ba3c8 !important; font-size: 11px; }
+.recharts-legend-item-text          { color: #7ba3c8 !important; font-size: 12px; }
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(13, 21, 38, 0.95) !important;
+  border: 1px solid #1e3058 !important;
+  border-radius: 8px !important;
+  color: #e8f4fd !important;
+  font-size: 12px !important;
+}
